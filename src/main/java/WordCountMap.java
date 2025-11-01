@@ -14,8 +14,24 @@ public class WordCountMap {
      * @param words A string of Words separated by spaces.
      * @return a Map (key/value pairs) of all the words mapped to their number of occurrences.
      */
-    public Map<String, Integer> returnWordMap(String words){
+    public Map<String, Integer> returnWordMap(String words)
+    {
+        Map<String, Integer> word_counter = new HashMap<>();
+        String[] word_splitter = words.split(" ");
 
-        return null;
+        for(String word : word_splitter)
+        {
+            if(!word_counter.containsKey(word))
+            {
+                word_counter.put(word, 1);
+            }
+
+            else
+            {
+                word_counter.put(word, word_counter.get(word) + 1);
+            }
+        }
+
+        return word_counter;
     }
 }
